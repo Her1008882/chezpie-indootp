@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CHEZYPIE | INDO OTP</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f1117;
+color:white;
+overflow-x:hidden;
+}
+
+.hidden{
+display:none;
+}
+
+.login-page{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+linear-gradient(135deg,#0f1117,#141a24,#1d2533);
+}
+
+.login-card{
+width:360px;
+padding:35px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+box-shadow:0 0 50px rgba(0,0,0,.5);
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+text-align:center;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+opacity:.7;
+margin-bottom:25px;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:15px;
+margin-bottom:15px;
+background:#1b2230;
+color:white;
+}
+
+.btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+font-weight:bold;
+background:linear-gradient(45deg,#00d4ff,#5865f2);
+color:white;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.03);
+}
+
+.header{
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#171c27;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.balance{
+background:#232c3f;
+padding:10px 15px;
+border-radius:15px;
+}
+
+.container{
+padding:15px;
+max-width:1000px;
+margin:auto;
+}
+
+.welcome{
+background:linear-gradient(45deg,#5865f2,#00d4ff);
+padding:25px;
+border-radius:25px;
+margin-bottom:20px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-bottom:20px;
+}
+
+.card{
+background:#171c27;
+padding:20px;
+border-radius:20px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.number{
+font-size:28px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.section-title{
+font-size:22px;
+margin:20px 0;
+}
+
+.product{
+background:#171c27;
+padding:20px;
+border-radius:20px;
+margin-bottom:15px;
+}
+
+.product h3{
+margin-bottom:10px;
+}
+
+.price{
+margin:5px 0;
+opacity:.8;
+}
+
+.buy{
+margin-top:15px;
+padding:12px;
+width:100%;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:#00d4ff;
+font-weight:bold;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-bottom:20px;
+}
+
+.menu button{
+padding:15px;
+border:none;
+border-radius:15px;
+background:#171c27;
+color:white;
+cursor:pointer;
+}
+
+.admin-panel{
+background:#171c27;
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+}
+
+.footer{
+text-align:center;
+padding:30px;
+opacity:.5;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+width:90%;
+max-width:400px;
+background:#171c27;
+padding:25px;
+border-radius:20px;
+text-align:center;
+}
+
+.close{
+margin-top:15px;
+background:#5865f2;
+padding:12px;
+border:none;
+border-radius:10px;
+color:white;
+width:100%;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-page" id="loginPage">
+
+<div class="login-card">
+<div class="logo">CHEZYPIE</div>
+<div class="subtitle">INDO OTP Premium Dashboard</div>
+
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+
+<button class="btn" onclick="login()">
+Masuk Dashboard
+</button>
+
+<p style="text-align:center;margin-top:15px;opacity:.6;">
+Secure Login System
+</p>
+</div>
+
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="header">
+<h3>CHEZYPIE</h3>
+<div class="balance">
+Saldo Demo :
+Rp <span id="saldo">250000</span>
+</div>
+</div>
+
+<div class="container">
+
+<div class="welcome">
+<h2>CHEZYPIE [ INDO OTP ]</h2>
+<p>OWNER AND STORE @nMulia @chezypie (Telegram)</p>
+</div>
+
+<div class="stats">
+<div class="card">
+User Aktif
+<div class="number" id="users">532</div>
+</div>
+
+<div class="card">
+Layanan Aktif
+<div class="number">900+</div>
+</div>
+
+<div class="card">
+Order Hari Ini
+<div class="number" id="orders">1256</div>
+</div>
+
+<div class="card">
+Transaksi
+<div class="number" id="trx">9345</div>
+</div>
+</div>
+
+<div class="menu">
+<button onclick="showMsg('Deposit Demo')">💰 Deposit</button>
+<button onclick="showMsg('Riwayat Demo')">📄 Riwayat</button>
+<button onclick="showMsg('Layanan Demo')">📱 Layanan</button>
+<button onclick="showMsg('Support Telegram')">👨‍💻 Admin</button>
+</div>
+
+<h2 class="section-title">WhatsApp Indonesia [ Resseler ]</h2>
+
+<div class="product">
+<h3>WhatsApp Indonesia</h3>
+<div class="price">Biasa - Rp3.000</div>
+<div class="price">Vip - Rp2.600</div>
+<div class="price">Gold - Rp2.000</div>
+<div class="price">Garansi - Rp6.500 (1 Bulan)</div>
+
+<button class="buy"
+onclick="showMsg('Order WhatsApp Resseler Berhasil (Demo)')">
+Beli Sekarang
+</button>
+</div>
+
+<h2 class="section-title">WhatsApp Indonesia [ Best Resseler ]</h2>
+
+<div class="product">
+<div class="price">Biasa - Rp2.500</div>
+<div class="price">Vip - Rp1.800</div>
+<div class="price">Gold - Rp1.250</div>
+<div class="price">Garansi Permanen - Rp9.000</div>
+
+<button class="buy"
+onclick="showMsg('Order WhatsApp Best Resseler Berhasil (Demo)')">
+Beli Sekarang
+</button>
+</div>
+
+<h2 class="section-title">Telegram Indonesia [ Resseler No Fee SMS ]</h2>
+
+<div class="product">
+<div class="price">Biasa - Rp4.500</div>
+<div class="price">Vip - Rp4.000</div>
+<div class="price">Gold - Rp3.700</div>
+
+<button class="buy"
+onclick="showMsg('Order Telegram Resseler Berhasil (Demo)')">
+Beli Sekarang
+</button>
+</div>
+
+<h2 class="section-title">Telegram Indonesia [ Best Resseler No Fee SMS ]</h2>
+
+<div class="product">
+<div class="price">Biasa - Rp3.600</div>
+<div class="price">Vip - Rp3.200</div>
+<div class="price">Gold - Rp2.900</div>
+
+<button class="buy"
+onclick="showMsg('Order Telegram Best Resseler Berhasil (Demo)')">
+Beli Sekarang
+</button>
+</div>
+
+<h2 class="section-title">Syarat & Ketentuan</h2>
+
+<div class="product">
+<p>• Harga bisa naik atau turun</p>
+<p>• Wajib join reseller website</p>
+<p>• Deposit minimal Rp1.000</p>
+</div>
+
+<div class="product">
+<h3>Info Nomor Kosong Yang Ready?</h3>
+<button class="buy"
+onclick="showMsg('Tersedia 900+ Layanan Yang Kami Jual')">
+Klik Disini
+</button>
+</div>
+
+<div class="admin-panel">
+<h2>Panel Admin (Demo)</h2>
+
+<p>Total User : 12.431</p>
+<p>Total Deposit : Rp 85.230.000</p>
+<p>Total Transaksi : 532.120</p>
+
+<br>
+
+<button class="buy"
+onclick="showMsg('Broadcast Berhasil (Demo)')">
+Broadcast User
+</button>
+
+<br><br>
+
+<button class="buy"
+onclick="showMsg('Tambah Saldo User (Demo)')">
+Tambah Saldo
+</button>
+</div>
+
+<div class="footer">
+CHEZYPIE © 2026
+</div>
+
+</div>
+
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<h3 id="modalText"></h3>
+<button class="close" onclick="closeModal()">
+Tutup
+</button>
+</div>
+</div>
+
+<script>
+
+function login(){
+
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="chezy" && p==="chezy"){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dashboard").classList.remove("hidden");
+}else{
+alert("Username atau Password salah");
+}
+
+}
+
+function showMsg(text){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modalText").innerHTML=text;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+setInterval(()=>{
+
+document.getElementById("users").innerText=
+500+Math.floor(Math.random()*100);
+
+document.getElementById("orders").innerText=
+1200+Math.floor(Math.random()*200);
+
+document.getElementById("trx").innerText=
+9000+Math.floor(Math.random()*500);
+
+},3000);
+
+</script>
+
+</body>
+  </html>
